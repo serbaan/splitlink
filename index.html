@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SplitLink — Împarte cheltuielile fără cont</title>
+  <meta name="description" content="Calculator colaborativ de cheltuieli pentru excursii și grupuri. Fără cont, 100% în browser, partajare prin link." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFE600;
+      --white: #FFFFFF;
+      --black: #111111;
+      --cyan: #00E5FF;
+      --lime: #7CFF6B;
+      --orange: #FF8A00;
+      --pink: #FF4FD8;
+      --purple: #C49BFF;
+      --border: 3px solid #111111;
+      --shadow: 5px 5px 0px #111111;
+      --shadow-sm: 3px 3px 0px #111111;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--black);
+      font-family: 'Space Grotesk', sans-serif;
+      min-height: 100vh;
+      padding: 16px 14px 48px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .box {
+      background: var(--white);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .btn {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--black);
+      background: var(--white);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      border-radius: 10px;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--black);
+    }
+
+    .btn-cyan { background: var(--cyan); }
+    .btn-lime { background: var(--lime); }
+    .btn-orange { background: var(--orange); }
+    .btn-pink { background: var(--pink); }
+    .btn-yellow { background: var(--bg); }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-width: 2px; box-shadow: 2px 2px 0px var(--black); }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      background: var(--cyan);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      border-radius: 10px;
+      padding: 8px 12px;
+      transform: rotate(-1.5deg);
+    }
+
+    .logo-badge h1 {
+      font-size: 1.25rem;
+      letter-spacing: -0.5px;
+      line-height: 1;
+    }
+
+    .logo-badge span {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Trip Switcher */
+    .trip-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select, input {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--black);
+      background: var(--white);
+      border: var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      width: 100%;
+      outline: none;
+    }
+
+    select:focus, input:focus {
+      background: #FFFDE0;
+    }
+
+    /* Hero Card */
+    .hero {
+      background: var(--orange);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .hero h2 {
+      font-size: 1.45rem;
+      text-transform: uppercase;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .meta {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      margin-top: 6px;
+    }
+
+    .total-pill {
+      background: var(--white);
+      border: 2px solid var(--black);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .section-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Balances */
+    .balance-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .balance-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .pill {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      padding: 4px 8px;
+      border: 2px solid var(--black);
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .pill-pos { background: var(--lime); }
+    .pill-neg { background: var(--pink); }
+    .pill-zero { background: #EAEAEA; }
+
+    /* Debts */
+    .debts-box {
+      background: var(--purple);
+    }
+
+    .debt-item {
+      background: var(--white);
+      border: 2px solid var(--black);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .debt-item:last-child { margin-bottom: 0; }
+
+    .debt-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .debt-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Expenses */
+    .expense-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 2px dashed #11111133;
+    }
+
+    .expense-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .expense-item:first-child { padding-top: 0; }
+
+    .exp-info strong { display: block; font-size: 0.95rem; }
+    .exp-info small { font-family: 'Space Mono', monospace; font-size: 0.72rem; color: #333; }
+
+    .exp-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .exp-amount {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .del-btn {
+      background: var(--pink);
+      border: 2px solid var(--black);
+      border-radius: 6px;
+      width: 26px;
+      height: 26px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Footer Actions */
+    .bottom-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--bg);
+      border: var(--border);
+      box-shadow: 7px 7px 0px var(--black);
+      border-radius: 14px;
+      padding: 18px;
+      width: 100%;
+      max-width: 420px;
+      max-height: 90vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal h3 {
+      font-size: 1.15rem;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 110px;
+      gap: 8px;
+    }
+
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .check-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--white);
+      border: 2px solid var(--black);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .check-chip input { width: auto; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--black);
+      color: var(--bg);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 2px solid var(--bg);
+      display: none;
+      z-index: 200;
+      white-space: nowrap;
+    }
+
+    .toast.show { display: block; }
+    .empty { font-family: 'Space Mono', monospace; font-size: 0.8rem; opacity: 0.75; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-badge">
+        <h1>SPLITLINK 🔗</h1>
+        <span>FĂRĂ CONT • 100% WEB</span>
+      </div>
+      <button class="btn btn-lime btn-sm" onclick="shareLink()">SHARE WHATSAPP →</button>
+    </header>
+
+    <!-- Trip Switcher -->
+    <div class="trip-bar">
+      <select id="tripSelect" onchange="switchTrip(this.value)"></select>
+      <button class="btn btn-cyan btn-sm" style="white-space:nowrap" onclick="openModal('tripModal')">+ TRIP</button>
+    </div>
+
+    <!-- Hero -->
+    <section class="box hero">
+      <div class="hero-top">
+        <h2 id="tripTitle">WEEKEND BRAȘOV</h2>
+        <span class="total-pill" id="tripTotal">0 RON</span>
+      </div>
+      <div class="meta" id="tripMeta">4 PRIETENI • 1 EUR = 5.00 RON</div>
+    </section>
+
+    <!-- Balances -->
+    <section class="box">
+      <div class="section-title">
+        <span>BALANȚĂ MEMBRI</span>
+        <button class="btn btn-sm" onclick="openModal('membersModal')">⚙ MEMBRI</button>
+      </div>
+      <div class="balance-grid" id="balancesList"></div>
+    </section>
+
+    <!-- Debts -->
+    <section class="box debts-box">
+      <div class="section-title">
+        <span>DATORII DE PLATĂ (MIN-CASH-FLOW)</span>
+      </div>
+      <div id="debtsList"></div>
+    </section>
+
+    <!-- Expenses -->
+    <section class="box">
+      <div class="section-title">
+        <span id="expensesHeader">CHELTUIELI (0)</span>
+      </div>
+      <div id="expensesList"></div>
+    </section>
+
+    <!-- Bottom Actions -->
+    <div class="bottom-actions">
+      <button class="btn btn-cyan" onclick="openExpenseModal()">+ ADAUGĂ CHELTUIALĂ</button>
+      <button class="btn btn-yellow" onclick="shareLink()">TRIMITE LINK GRUP 🔗</button>
+    </div>
+  </div>
+
+  <!-- Add Expense Modal -->
+  <div class="modal-backdrop" id="expenseModal">
+    <div class="modal">
+      <h3>
+        <span>Cheltuială nouă</span>
+        <button class="btn btn-sm" onclick="closeModal('expenseModal')">X</button>
+      </h3>
+      <div class="field">
+        <label>Descriere</label>
+        <input id="expDesc" type="text" placeholder="Ex: Cazare, Cină, Benzină" />
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>Sumă</label>
+          <input id="expAmount" type="number" step="0.01" placeholder="120" />
+        </div>
+        <div class="field">
+          <label>Monedă</label>
+          <select id="expCurrency">
+            <option value="RON">RON</option>
+            <option value="EUR">EUR</option>
+            <option value="USD">USD</option>
+            <option value="GBP">GBP</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Plătit de</label>
+        <select id="expPayer"></select>
+      </div>
+      <div class="field">
+        <label>Se împarte între</label>
+        <div class="checks" id="expSplitChecks"></div>
+      </div>
+      <button class="btn btn-lime" onclick="addExpense()">SALVEAZĂ CHELTUIALA</button>
+    </div>
+  </div>
+
+  <!-- New Trip Modal -->
+  <div class="modal-backdrop" id="tripModal">
+    <div class="modal">
+      <h3>
+        <span>Trip / Grup nou</span>
+        <button class="btn btn-sm" onclick="closeModal('tripModal')">X</button>
+      </h3>
+      <div class="field">
+        <label>Nume grup</label>
+        <input id="newTripName" type="text" placeholder="Ex: City Break Viena" />
+      </div>
+      <div class="field">
+        <label>Membri (separați prin virgulă)</label>
+        <input id="newTripMembers" type="text" placeholder="Ex: Șerban, Andrei, Maria" />
+      </div>
+      <button class="btn btn-cyan" onclick="createTrip()">CREEAZĂ TRIP</button>
+      <button class="btn btn-pink btn-sm" onclick="deleteCurrentTrip()">ȘTERGE TRIPUL CURENT</button>
+    </div>
+  </div>
+
+  <!-- Members Modal -->
+  <div class="modal-backdrop" id="membersModal">
+    <div class="modal">
+      <h3>
+        <span>Membri & Revolut Tag</span>
+        <button class="btn btn-sm" onclick="closeModal('membersModal')">X</button>
+      </h3>
+      <div id="membersEditor" style="display:flex;flex-direction:column;gap:8px;"></div>
+      <div class="row">
+        <input id="newMemberName" type="text" placeholder="Nume nou" />
+        <button class="btn btn-cyan btn-sm" onclick="addMember()">+ ADAUGĂ</button>
+      </div>
+      <button class="btn btn-lime" onclick="saveMembers()">SALVEAZĂ</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copiat!</div>
+
+  <script>
+    const RATES_TO_RON = { RON: 1, EUR: 5.0, USD: 4.6, GBP: 5.85 };
+    const STORAGE_KEY = 'splitlink_trips_v1';
+
+    function defaultTrips() {
+      return [
+        {
+          id: 'brasov-demo',
+          name: 'Weekend Brașov',
+          members: [
+            { name: 'Andrei', tag: '@andrei_b' },
+            { name: 'Maria', tag: '@maria_m' },
+            { name: 'Alex', tag: '@alex_p' },
+            { name: 'Ioana', tag: '@ioana_t' }
+          ],
+          expenses: [
+            { id: 1, desc: 'Cazare Pensiune', amount: 800, currency: 'RON', payer: 'Andrei', split: ['Andrei', 'Maria', 'Alex', 'Ioana'] },
+            { id: 2, desc: 'Cină Piața Sfatului', amount: 450, currency: 'RON', payer: 'Maria', split: ['Andrei', 'Maria', 'Alex', 'Ioana'] },
+            { id: 3, desc: 'Combustibil', amount: 200, currency: 'RON', payer: 'Alex', split: ['Andrei', 'Maria', 'Alex', 'Ioana'] }
+          ]
+        }
+      ];
+    }
+
+    let trips = [];
+    let currentTripId = null;
+
+    function loadState() {
+      // Check URL hash first (shared link)
+      if (location.hash.startsWith('#data=')) {
+        try {
+          const decoded = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(6)))));
+          if (decoded && decoded.name && Array.isArray(decoded.members)) {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || [];
+            const existsIdx = saved.findIndex(t => t.id === decoded.id);
+            if (existsIdx >= 0) saved[existsIdx] = decoded;
+            else saved.unshift(decoded);
+            trips = saved;
+            currentTripId = decoded.id;
+            saveTrips();
+            showToast('Trip încărcat din link!');
+            return;
+          }
+        } catch (e) {
+          console.warn('Invalid share hash');
+        }
+      }
+
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      trips = (saved && saved.length) ? saved : defaultTrips();
+      currentTripId = trips[0].id;
+    }
+
+    function saveTrips() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(trips));
+    }
+
+    function getTrip() {
+      return trips.find(t => t.id === currentTripId) || trips[0];
+    }
+
+    function toRon(amount, currency) {
+      return amount * (RATES_TO_RON[currency] || 1);
+    }
+
+    function fmt(n) {
+      return Number(n).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function calcBalances(trip) {
+      const bal = {};
+      trip.members.forEach(m => bal[m.name] = 0);
+      let total = 0;
+
+      trip.expenses.forEach(exp => {
+        const ron = toRon(Number(exp.amount), exp.currency);
+        total += ron;
+        if (bal[exp.payer] === undefined) bal[exp.payer] = 0;
+        bal[exp.payer] += ron;
+
+        const targets = (exp.split && exp.split.length) ? exp.split : trip.members.map(m => m.name);
+        const share = ron / targets.length;
+        targets.forEach(name => {
+          if (bal[name] === undefined) bal[name] = 0;
+          bal[name] -= share;
+        });
+      });
+
+      return { bal, total };
+    }
+
+    function calcMinTransfers(bal) {
+      const debtors = [];
+      const creditors = [];
+      Object.entries(bal).forEach(([name, val]) => {
+        if (val < -0.5) debtors.push({ name, amt: -val });
+        else if (val > 0.5) creditors.push({ name, amt: val });
+      });
+
+      debtors.sort((a, b) => b.amt - a.amt);
+      creditors.sort((a, b) => b.amt - a.amt);
+
+      const res = [];
+      let i = 0, j = 0;
+      while (i < debtors.length && j < creditors.length) {
+        const pay = Math.min(debtors[i].amt, creditors[j].amt);
+        if (pay >= 1) {
+          res.push({ from: debtors[i].name, to: creditors[j].name, amt: pay });
+        }
+        debtors[i].amt -= pay;
+        creditors[j].amt -= pay;
+        if (debtors[i].amt < 0.5) i++;
+        if (creditors[j].amt < 0.5) j++;
+      }
+      return res;
+    }
+
+    function render() {
+      const trip = getTrip();
+      const sel = document.getElementById('tripSelect');
+      sel.innerHTML = trips.map(t => `<option value="${t.id}" ${t.id === trip.id ? 'selected' : ''}>${t.name}</option>`).join('');
+
+      const { bal, total } = calcBalances(trip);
+      const transfers = calcMinTransfers(bal);
+
+      document.getElementById('tripTitle').textContent = trip.name;
+      document.getElementById('tripTotal').textContent = `${fmt(total)} RON`;
+      document.getElementById('tripMeta').textContent = `${trip.members.length} PRIETENI • 1 EUR = 5.00 RON`;
+
+      // Balances
+      const bList = document.getElementById('balancesList');
+      bList.innerHTML = trip.members.map(m => {
+        const v = Math.round(bal[m.name] || 0);
+        const cls = v > 0 ? 'pill-pos' : (v < 0 ? 'pill-neg' : 'pill-zero');
+        const sign = v > 0 ? '+' : '';
+        return `<div class="balance-item">
+          <span>${m.name}</span>
+          <span class="pill ${cls}">${sign}${fmt(v)} RON</span>
+        </div>`;
+      }).join('');
+
+      // Debts
+      const dList = document.getElementById('debtsList');
+      if (!transfers.length) {
+        dList.innerHTML = `<div class="empty">Totul e pe zero! Nimeni nu datorează nimic.</div>`;
+      } else {
+        dList.innerHTML = transfers.map(tr => {
+          const creditorObj = trip.members.find(m => m.name === tr.to) || {};
+          const tag = creditorObj.tag || '';
+          const copyText = tag ? `${tag} - ${Math.round(tr.amt)} RON` : `${tr.to} - ${Math.round(tr.amt)} RON`;
+          return `<div class="debt-item">
+            <div class="debt-line">
+              <span>${tr.from} → ${tr.to}</span>
+              <span>${fmt(tr.amt)} RON</span>
+            </div>
+            <div class="debt-actions">
+              <button class="btn btn-yellow btn-sm" onclick="copyText('${copyText.replace(/'/g, "\\'")}')">
+                ${tag ? 'REVOLUT ' + tag : 'COPIAZĂ'} 📋
+              </button>
+              <button class="btn btn-lime btn-sm" onclick="markPaid('${tr.from.replace(/'/g, "\\'")}', '${tr.to.replace(/'/g, "\\'")}', ${tr.amt.toFixed(2)})">
+                ✔ ACHITAT
+              </button>
+            </div>
+          </div>`;
+        }).join('');
+      }
+
+      // Expenses
+      document.getElementById('expensesHeader').textContent = `CHELTUIELI (${trip.expenses.length})`;
+      const eList = document.getElementById('expensesList');
+      if (!trip.expenses.length) {
+        eList.innerHTML = `<div class="empty">Nicio cheltuială adăugată încă.</div>`;
+      } else {
+        eList.innerHTML = [...trip.expenses].reverse().map(exp => {
+          const ron = toRon(exp.amount, exp.currency);
+          const sub = exp.currency === 'RON' ? `${fmt(ron)} RON` : `${exp.amount} ${exp.currency} (~${fmt(ron)} RON)`;
+          return `<div class="expense-item">
+            <div class="exp-info">
+              <strong>${exp.desc}</strong>
+              <small>Plătit de ${exp.payer} • ${exp.split ? exp.split.length : trip.members.length} pers.</small>
+            </div>
+            <div class="exp-right">
+              <div class="exp-amount">${sub}</div>
+              <button class="del-btn" title="Șterge" onclick="deleteExpense(${exp.id})">×</button>
+            </div>
+          </div>`;
+        }).join('');
+      }
+    }
+
+    function switchTrip(id) {
+      currentTripId = id;
+      render();
+    }
+
+    function openModal(id) {
+      if (id === 'membersModal') renderMembersEditor();
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function openExpenseModal() {
+      const trip = getTrip();
+      document.getElementById('expDesc').value = '';
+      document.getElementById('expAmount').value = '';
+      document.getElementById('expPayer').innerHTML = trip.members.map(m => `<option value="${m.name}">${m.name}</option>`).join('');
+      document.getElementById('expSplitChecks').innerHTML = trip.members.map(m => `
+        <label class="check-chip">
+          <input type="checkbox" value="${m.name}" checked /> ${m.name}
+        </label>
+      `).join('');
+      openModal('expenseModal');
+    }
+
+    function addExpense() {
+      const desc = document.getElementById('expDesc').value.trim();
+      const amount = parseFloat(document.getElementById('expAmount').value);
+      const currency = document.getElementById('expCurrency').value;
+      const payer = document.getElementById('expPayer').value;
+      const split = [...document.querySelectorAll('#expSplitChecks input:checked')].map(el => el.value);
+
+      if (!desc || !amount || amount <= 0 || !split.length) {
+        showToast('Completează toate câmpurile!');
+        return;
+      }
+
+      const trip = getTrip();
+      trip.expenses.push({ id: Date.now(), desc, amount, currency, payer, split });
+      saveTrips();
+      closeModal('expenseModal');
+      render();
+      showToast('Cheltuială adăugată!');
+    }
+
+    function deleteExpense(id) {
+      const trip = getTrip();
+      trip.expenses = trip.expenses.filter(e => e.id !== id);
+      saveTrips();
+      render();
+      showToast('Cheltuială ștearsă');
+    }
+
+    function markPaid(from, to, amt) {
+      const trip = getTrip();
+      trip.expenses.push({
+        id: Date.now(),
+        desc: `Achitare: ${from} → ${to}`,
+        amount: Math.round(amt * 100) / 100,
+        currency: 'RON',
+        payer: from,
+        split: [to]
+      });
+      saveTrips();
+      render();
+      showToast('Datorie marcată ca achitată!');
+    }
+
+    function createTrip() {
+      const name = document.getElementById('newTripName').value.trim();
+      const rawMembers = document.getElementById('newTripMembers').value.split(',').map(s => s.trim()).filter(Boolean);
+      if (!name || rawMembers.length < 2) {
+        showToast('Pune un nume și minim 2 membri!');
+        return;
+      }
+      const newTrip = {
+        id: 'trip-' + Date.now(),
+        name,
+        members: rawMembers.map(n => ({ name: n, tag: '' })),
+        expenses: []
+      };
+      trips.unshift(newTrip);
+      currentTripId = newTrip.id;
+      saveTrips();
+      document.getElementById('newTripName').value = '';
+      document.getElementById('newTripMembers').value = '';
+      closeModal('tripModal');
+      render();
+      showToast('Trip creat!');
+    }
+
+    function deleteCurrentTrip() {
+      if (trips.length <= 1) {
+        showToast('Trebuie să rămână minim 1 trip!');
+        return;
+      }
+      trips = trips.filter(t => t.id !== currentTripId);
+      currentTripId = trips[0].id;
+      saveTrips();
+      closeModal('tripModal');
+      render();
+      showToast('Trip șters');
+    }
+
+    function renderMembersEditor() {
+      const trip = getTrip();
+      document.getElementById('membersEditor').innerHTML = trip.members.map((m, i) => `
+        <div class="row">
+          <input type="text" data-mname="${i}" value="${m.name}" />
+          <input type="text" data-mtag="${i}" value="${m.tag || ''}" placeholder="@tag" />
+        </div>
+      `).join('');
+    }
+
+    function addMember() {
+      const name = document.getElementById('newMemberName').value.trim();
+      if (!name) return;
+      const trip = getTrip();
+      trip.members.push({ name, tag: '' });
+      document.getElementById('newMemberName').value = '';
+      renderMembersEditor();
+    }
+
+    function saveMembers() {
+      const trip = getTrip();
+      const names = [...document.querySelectorAll('[data-mname]')];
+      const tags = [...document.querySelectorAll('[data-mtag]')];
+      trip.members = names.map((el, i) => ({
+        name: el.value.trim() || trip.members[i].name,
+        tag: tags[i].value.trim()
+      }));
+      saveTrips();
+      closeModal('membersModal');
+      render();
+      showToast('Membri salvați!');
+    }
+
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(`Copiat: ${text}`);
+      }).catch(() => showToast(text));
+    }
+
+    function shareLink() {
+      const trip = getTrip();
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(trip))));
+      const url = `${location.origin}${location.pathname}#data=${encoded}`;
+      if (navigator.share) {
+        navigator.share({ title: `SplitLink — ${trip.name}`, text: `Cheltuieli și datorii pentru ${trip.name}:`, url });
+      } else {
+        navigator.clipboard.writeText(url).then(() => showToast('Link copiat! Trimite-l pe WhatsApp.'));
+      }
+    }
+
+    loadState();
+    render();
+  </script>
+</body>
+</html>
