@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ro">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SplitLink — Împarte cheltuielile fără cont</title>
-  <meta name="description" content="Calculator colaborativ de cheltuieli pentru excursii și grupuri. Fără cont, 100% în browser, partajare prin link." />
+  <title>SplitLink — Split group expenses with zero friction</title>
+  <meta name="description" content="Create a lobby, share a link or code, add expenses, and settle up with minimal transfers." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
@@ -30,14 +30,14 @@
       color: var(--black);
       font-family: 'Space Grotesk', sans-serif;
       min-height: 100vh;
-      padding: 16px 14px 48px;
+      padding: 16px 14px 56px;
       display: flex;
       justify-content: center;
     }
 
     .app {
       width: 100%;
-      max-width: 480px;
+      max-width: 500px;
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -79,8 +79,26 @@
     .btn-lime { background: var(--lime); }
     .btn-orange { background: var(--orange); }
     .btn-pink { background: var(--pink); }
+    .btn-purple { background: var(--purple); }
     .btn-yellow { background: var(--bg); }
-    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-width: 2px; box-shadow: 2px 2px 0px var(--black); }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-width: 2px; box-shadow: 2px 2px 0px var(--black); }
+    .btn-block { width: 100%; }
+
+    input, select, textarea {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--black);
+      background: var(--white);
+      border: var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      width: 100%;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus { background: #FFFDE0; }
+    textarea { resize: vertical; min-height: 58px; font-weight: 500; }
 
     /* Header */
     .header {
@@ -97,124 +115,123 @@
       border-radius: 10px;
       padding: 8px 12px;
       transform: rotate(-1.5deg);
+      cursor: pointer;
     }
 
-    .logo-badge h1 {
-      font-size: 1.25rem;
-      letter-spacing: -0.5px;
-      line-height: 1;
-    }
+    .logo-badge h1 { font-size: 1.25rem; letter-spacing: -0.5px; line-height: 1; }
+    .logo-badge span { font-family: 'Space Mono', monospace; font-size: 0.65rem; display: block; margin-top: 2px; }
 
-    .logo-badge span {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.65rem;
-      display: block;
-      margin-top: 2px;
-    }
-
-    /* Trip Switcher */
-    .trip-bar {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    select, input {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      font-size: 0.92rem;
-      color: var(--black);
+    /* Welcome screen */
+    .welcome-hero {
       background: var(--white);
-      border: var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      width: 100%;
-      outline: none;
-    }
-
-    select:focus, input:focus {
-      background: #FFFDE0;
-    }
-
-    /* Hero Card */
-    .hero {
-      background: var(--orange);
-    }
-
-    .hero-top {
+      text-align: center;
+      padding: 28px 18px;
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    .hero h2 {
-      font-size: 1.45rem;
-      text-transform: uppercase;
-      letter-spacing: -0.5px;
-      line-height: 1.1;
-    }
+    .welcome-hero h2 { font-size: 2rem; line-height: 1.05; letter-spacing: -1px; text-transform: uppercase; }
+    .welcome-hero p { font-size: 0.95rem; line-height: 1.4; }
 
-    .meta {
+    .code-badge {
       font-family: 'Space Mono', monospace;
-      font-size: 0.78rem;
-      margin-top: 6px;
-    }
-
-    .total-pill {
-      background: var(--white);
+      background: var(--bg);
       border: 2px solid var(--black);
-      border-radius: 8px;
       padding: 4px 10px;
-      font-family: 'Space Mono', monospace;
+      border-radius: 8px;
       font-size: 0.85rem;
-      white-space: nowrap;
+      display: inline-block;
     }
+
+    /* Lobby Hero */
+    .hero { background: var(--orange); }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .hero h2 { font-size: 1.45rem; text-transform: uppercase; letter-spacing: -0.5px; line-height: 1.1; }
+    .meta { font-family: 'Space Mono', monospace; font-size: 0.76rem; margin-top: 6px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
     .section-title {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       text-transform: uppercase;
       letter-spacing: 0.5px;
       margin-bottom: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
-    /* Balances */
-    .balance-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .balance-item {
+    /* Members & Bank tags */
+    .member-card {
+      border: 2px solid var(--black);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      background: #FFFDF5;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 6px;
-      font-weight: 700;
-      font-size: 0.9rem;
+    }
+    .member-card:last-child { margin-bottom: 0; }
+    .member-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .member-banks { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .bank-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border: 2px solid var(--black);
+      border-radius: 6px;
+      background: var(--white);
+      text-decoration: none;
+      color: var(--black);
     }
 
     .pill {
       font-family: 'Space Mono', monospace;
       font-size: 0.75rem;
-      padding: 4px 8px;
+      padding: 3px 8px;
       border: 2px solid var(--black);
       border-radius: 8px;
       white-space: nowrap;
     }
-
     .pill-pos { background: var(--lime); }
     .pill-neg { background: var(--pink); }
     .pill-zero { background: #EAEAEA; }
 
-    /* Debts */
-    .debts-box {
-      background: var(--purple);
+    /* Expenses */
+    .expense-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 2px dashed #11111133;
+    }
+    .expense-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .expense-item:first-child { padding-top: 0; }
+    .exp-info strong { display: block; font-size: 0.95rem; }
+    .exp-info small { font-family: 'Space Mono', monospace; font-size: 0.7rem; color: #333; display: block; margin-top: 2px; }
+    .exp-note { font-size: 0.78rem; background: #FFFDE0; border: 1.5px solid var(--black); border-radius: 6px; padding: 3px 6px; margin-top: 4px; display: inline-block; }
+
+    .exp-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .exp-amount { font-family: 'Space Mono', monospace; font-size: 0.82rem; font-weight: 700; text-align: right; }
+
+    .del-btn {
+      background: var(--pink);
+      border: 2px solid var(--black);
+      border-radius: 6px;
+      width: 26px;
+      height: 26px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
+    /* Settlements */
+    .debts-box { background: var(--purple); }
     .debt-item {
       background: var(--white);
       border: 2px solid var(--black);
@@ -225,71 +242,20 @@
       flex-direction: column;
       gap: 8px;
     }
-
     .debt-item:last-child { margin-bottom: 0; }
+    .debt-item.settled { background: #E5FFE0; opacity: 0.85; }
+    .debt-line { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 0.95rem; }
+    .debt-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
-    .debt-line {
+    /* FX Rates bar */
+    .fx-bar {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    .debt-actions {
-      display: flex;
       gap: 8px;
       flex-wrap: wrap;
-    }
-
-    /* Expenses */
-    .expense-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 2px dashed #11111133;
-    }
-
-    .expense-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .expense-item:first-child { padding-top: 0; }
-
-    .exp-info strong { display: block; font-size: 0.95rem; }
-    .exp-info small { font-family: 'Space Mono', monospace; font-size: 0.72rem; color: #333; }
-
-    .exp-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .exp-amount {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-align: right;
-    }
-
-    .del-btn {
-      background: var(--pink);
-      border: 2px solid var(--black);
-      border-radius: 6px;
-      width: 26px;
-      height: 26px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Footer Actions */
-    .bottom-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
     }
 
     /* Modals */
@@ -303,7 +269,6 @@
       padding: 16px;
       z-index: 100;
     }
-
     .modal-backdrop.open { display: flex; }
 
     .modal {
@@ -313,57 +278,36 @@
       border-radius: 14px;
       padding: 18px;
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       max-height: 90vh;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
+    .modal h3 { font-size: 1.15rem; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
+    .field label { display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-bottom: 4px; }
+    .row { display: grid; grid-template-columns: 1fr 110px; gap: 8px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-    .modal h3 {
-      font-size: 1.15rem;
-      text-transform: uppercase;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-
-    .row {
-      display: grid;
-      grid-template-columns: 1fr 110px;
-      gap: 8px;
-    }
-
-    .checks {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 4px;
-    }
-
+    .checks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
     .check-chip {
-      display: inline-flex;
-      align-items: center;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--white); border: 2px solid var(--black); border-radius: 8px;
+      padding: 6px 10px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    }
+    .check-chip input { width: auto; }
+
+    .bank-row {
+      display: grid;
+      grid-template-columns: 115px 1fr 30px;
       gap: 6px;
-      background: var(--white);
-      border: 2px solid var(--black);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
+      align-items: center;
+      margin-bottom: 6px;
     }
 
-    .check-chip input { width: auto; }
+    .hidden { display: none !important; }
+    .empty { font-family: 'Space Mono', monospace; font-size: 0.78rem; opacity: 0.8; }
 
     .toast {
       position: fixed;
@@ -381,88 +325,164 @@
       z-index: 200;
       white-space: nowrap;
     }
-
     .toast.show { display: block; }
-    .empty { font-family: 'Space Mono', monospace; font-size: 0.8rem; opacity: 0.75; }
   </style>
 </head>
 <body>
   <div class="app">
-    <!-- Header -->
+    <!-- Global Header -->
     <header class="header">
-      <div class="logo-badge">
+      <div class="logo-badge" onclick="goHome()">
         <h1>SPLITLINK 🔗</h1>
-        <span>FĂRĂ CONT • 100% WEB</span>
+        <span>NO ACCOUNT • INSTANT LOBBY</span>
       </div>
-      <button class="btn btn-lime btn-sm" onclick="shareLink()">SHARE WHATSAPP →</button>
+      <div id="headerActions" class="hidden" style="display:flex;gap:6px;">
+        <button class="btn btn-lime btn-sm" onclick="shareLobby()">SHARE LINK →</button>
+      </div>
     </header>
 
-    <!-- Trip Switcher -->
-    <div class="trip-bar">
-      <select id="tripSelect" onchange="switchTrip(this.value)"></select>
-      <button class="btn btn-cyan btn-sm" style="white-space:nowrap" onclick="openModal('tripModal')">+ TRIP</button>
-    </div>
-
-    <!-- Hero -->
-    <section class="box hero">
-      <div class="hero-top">
-        <h2 id="tripTitle">WEEKEND BRAȘOV</h2>
-        <span class="total-pill" id="tripTotal">0 RON</span>
+    <!-- VIEW 1: WELCOME -->
+    <main id="welcomeView" class="box welcome-hero">
+      <h2>Split bills.<br>Zero drama.</h2>
+      <p>Create a lobby, share a link or code with your group, add your banks & expenses, and let SplitLink simplify who owes whom.</p>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:6px;">
+        <button class="btn btn-cyan btn-block" onclick="openModal('createLobbyModal')">+ CREATE LINK / LOBBY</button>
+        <button class="btn btn-yellow btn-block" onclick="openModal('joinLobbyModal')">JOIN WITH CODE</button>
       </div>
-      <div class="meta" id="tripMeta">4 PRIETENI • 1 EUR = 5.00 RON</div>
-    </section>
-
-    <!-- Balances -->
-    <section class="box">
-      <div class="section-title">
-        <span>BALANȚĂ MEMBRI</span>
-        <button class="btn btn-sm" onclick="openModal('membersModal')">⚙ MEMBRI</button>
+      <div id="recentLobbiesWrap" class="hidden" style="text-align:left;margin-top:12px;">
+        <div class="section-title" style="margin-bottom:6px;"><span>YOUR SAVED LOBBIES</span></div>
+        <div id="recentLobbies" style="display:flex;flex-direction:column;gap:6px;"></div>
       </div>
-      <div class="balance-grid" id="balancesList"></div>
-    </section>
+    </main>
 
-    <!-- Debts -->
-    <section class="box debts-box">
-      <div class="section-title">
-        <span>DATORII DE PLATĂ (MIN-CASH-FLOW)</span>
-      </div>
-      <div id="debtsList"></div>
-    </section>
+    <!-- VIEW 2: LOBBY -->
+    <main id="lobbyView" class="hidden" style="display:flex;flex-direction:column;gap:16px;">
+      <!-- Lobby Hero -->
+      <section class="box hero">
+        <div class="hero-top">
+          <h2 id="lobbyTitle">TRIP</h2>
+          <span class="code-badge" id="lobbyCode" onclick="copyText(currentLobby.code)" style="cursor:pointer;" title="Click to copy code">CODE</span>
+        </div>
+        <div class="meta">
+          <span id="lobbyMeta">0 MEMBERS • 0 TOTAL</span>
+          <span id="fxStatusPill" class="code-badge" style="font-size:0.68rem;padding:2px 6px;">FX: LIVE</span>
+        </div>
+      </section>
 
-    <!-- Expenses -->
-    <section class="box">
-      <div class="section-title">
-        <span id="expensesHeader">CHELTUIELI (0)</span>
-      </div>
-      <div id="expensesList"></div>
-    </section>
+      <!-- FX Rate Settings -->
+      <section class="box" style="padding:10px 14px;">
+        <div class="fx-bar">
+          <span id="fxSummary">1 EUR = 5.00 RON</span>
+          <button class="btn btn-sm btn-yellow" onclick="openFxModal()">⚙ FX RATES</button>
+        </div>
+      </section>
 
-    <!-- Bottom Actions -->
-    <div class="bottom-actions">
-      <button class="btn btn-cyan" onclick="openExpenseModal()">+ ADAUGĂ CHELTUIALĂ</button>
-      <button class="btn btn-yellow" onclick="shareLink()">TRIMITE LINK GRUP 🔗</button>
-    </div>
+      <!-- Members -->
+      <section class="box">
+        <div class="section-title">
+          <span>MEMBERS & PAYOUT BANKS</span>
+          <button class="btn btn-sm btn-cyan" onclick="openJoinOrAddMember()">+ JOIN / ADD</button>
+        </div>
+        <div id="membersList"></div>
+      </section>
+
+      <!-- Expenses -->
+      <section class="box">
+        <div class="section-title">
+          <span id="expensesHeader">EXPENSES (0)</span>
+          <button class="btn btn-sm btn-lime" onclick="openExpenseModal()">+ NEW EXPENSE</button>
+        </div>
+        <div id="expensesList"></div>
+      </section>
+
+      <!-- Calculate Button -->
+      <button class="btn btn-orange btn-block" style="font-size:1.05rem;padding:14px;" onclick="calculateSettlements()">
+        ⚡ CALCULATE SETTLEMENTS
+      </button>
+
+      <!-- Settlements Output -->
+      <section id="settlementsSection" class="box debts-box hidden">
+        <div class="section-title">
+          <span>SIMPLIFIED TRANSFERS</span>
+          <span class="code-badge" style="font-size:0.68rem;">2-WAY CONFIRM</span>
+        </div>
+        <div id="settlementsList"></div>
+      </section>
+    </main>
   </div>
 
-  <!-- Add Expense Modal -->
-  <div class="modal-backdrop" id="expenseModal">
+  <!-- MODAL: CREATE LOBBY -->
+  <div class="modal-backdrop" id="createLobbyModal">
     <div class="modal">
-      <h3>
-        <span>Cheltuială nouă</span>
-        <button class="btn btn-sm" onclick="closeModal('expenseModal')">X</button>
-      </h3>
+      <h3><span>Create Lobby</span><button class="btn btn-sm" onclick="closeModal('createLobbyModal')">X</button></h3>
       <div class="field">
-        <label>Descriere</label>
-        <input id="expDesc" type="text" placeholder="Ex: Cazare, Cină, Benzină" />
+        <label>Lobby / Trip Name</label>
+        <input id="cLobbyName" type="text" placeholder="e.g. Weekend in Rome" />
       </div>
       <div class="row">
         <div class="field">
-          <label>Sumă</label>
-          <input id="expAmount" type="number" step="0.01" placeholder="120" />
+          <label>Your Name (Host)</label>
+          <input id="cHostName" type="text" placeholder="e.g. Alex" />
         </div>
         <div class="field">
-          <label>Monedă</label>
-          <select id="expCurrency">
+          <label>Base Currency</label>
+          <select id="cBaseCurrency">
+            <option value="RON">RON</option>
+            <option value="EUR">EUR</option>
+            <option value="USD">USD</option>
+            <option value="GBP">GBP</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-cyan btn-block" onclick="createLobby()">CREATE & ENTER LOBBY</button>
+    </div>
+  </div>
+
+  <!-- MODAL: JOIN WITH CODE -->
+  <div class="modal-backdrop" id="joinLobbyModal">
+    <div class="modal">
+      <h3><span>Join Lobby</span><button class="btn btn-sm" onclick="closeModal('joinLobbyModal')">X</button></h3>
+      <div class="field">
+        <label>Lobby Code or Full Share Link</label>
+        <input id="jCodeInput" type="text" placeholder="e.g. AB12CD or paste link" />
+      </div>
+      <button class="btn btn-lime btn-block" onclick="joinByCode()">OPEN LOBBY</button>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT MEMBER & BANKS -->
+  <div class="modal-backdrop" id="memberModal">
+    <div class="modal">
+      <h3><span id="memberModalTitle">Join / Add Member</span><button class="btn btn-sm" onclick="closeModal('memberModal')">X</button></h3>
+      <div class="field">
+        <label>Display Name</label>
+        <input id="mName" type="text" placeholder="e.g. Maria" />
+      </div>
+      <div class="field">
+        <label>Payout Banks / Links (optional, add as many as you want)</label>
+        <div id="mBanksEditor"></div>
+        <button class="btn btn-sm btn-yellow" style="margin-top:4px;" onclick="addBankRow()">+ ADD BANK / LINK</button>
+      </div>
+      <button class="btn btn-lime btn-block" onclick="saveMember()">SAVE MEMBER</button>
+    </div>
+  </div>
+
+  <!-- MODAL: NEW EXPENSE -->
+  <div class="modal-backdrop" id="expenseModal">
+    <div class="modal">
+      <h3><span>New Expense</span><button class="btn btn-sm" onclick="closeModal('expenseModal')">X</button></h3>
+      <div class="field">
+        <label>Title</label>
+        <input id="eTitle" type="text" placeholder="e.g. Dinner, Taxi, Tickets" />
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>Amount</label>
+          <input id="eAmount" type="number" step="0.01" placeholder="100" />
+        </div>
+        <div class="field">
+          <label>Currency</label>
+          <select id="eCurrency">
             <option value="RON">RON</option>
             <option value="EUR">EUR</option>
             <option value="USD">USD</option>
@@ -471,122 +491,76 @@
         </div>
       </div>
       <div class="field">
-        <label>Plătit de</label>
-        <select id="expPayer"></select>
+        <label>Paid by</label>
+        <select id="ePayer"></select>
       </div>
       <div class="field">
-        <label>Se împarte între</label>
-        <div class="checks" id="expSplitChecks"></div>
+        <label>Participants (who shares this expense)</label>
+        <div class="checks" id="eSplitChecks"></div>
       </div>
-      <button class="btn btn-lime" onclick="addExpense()">SALVEAZĂ CHELTUIALA</button>
+      <div class="field">
+        <label>Extra Notes (optional)</label>
+        <textarea id="eNotes" placeholder="e.g. Includes tip, excluded drinks for Alex"></textarea>
+      </div>
+      <button class="btn btn-lime btn-block" onclick="addExpense()">SAVE EXPENSE</button>
     </div>
   </div>
 
-  <!-- New Trip Modal -->
-  <div class="modal-backdrop" id="tripModal">
+  <!-- MODAL: FX RATES -->
+  <div class="modal-backdrop" id="fxModal">
     <div class="modal">
-      <h3>
-        <span>Trip / Grup nou</span>
-        <button class="btn btn-sm" onclick="closeModal('tripModal')">X</button>
-      </h3>
-      <div class="field">
-        <label>Nume grup</label>
-        <input id="newTripName" type="text" placeholder="Ex: City Break Viena" />
+      <h3><span>Exchange Rates</span><button class="btn btn-sm" onclick="closeModal('fxModal')">X</button></h3>
+      <p style="font-size:0.82rem;">Rates are fetched automatically from a live API. You can also switch to <strong>Manual</strong> and set your own rates.</p>
+      <div class="row-2">
+        <button class="btn btn-cyan btn-sm" onclick="fetchLiveRates(true)">↻ FETCH LIVE RATES</button>
+        <button class="btn btn-yellow btn-sm" onclick="useManualRates()">✎ USE MANUAL</button>
       </div>
-      <div class="field">
-        <label>Membri (separați prin virgulă)</label>
-        <input id="newTripMembers" type="text" placeholder="Ex: Șerban, Andrei, Maria" />
-      </div>
-      <button class="btn btn-cyan" onclick="createTrip()">CREEAZĂ TRIP</button>
-      <button class="btn btn-pink btn-sm" onclick="deleteCurrentTrip()">ȘTERGE TRIPUL CURENT</button>
+      <div id="fxInputs" style="display:flex;flex-direction:column;gap:8px;margin-top:4px;"></div>
+      <button class="btn btn-lime btn-block" onclick="saveFxRates()">SAVE RATES</button>
     </div>
   </div>
 
-  <!-- Members Modal -->
-  <div class="modal-backdrop" id="membersModal">
-    <div class="modal">
-      <h3>
-        <span>Membri & Revolut Tag</span>
-        <button class="btn btn-sm" onclick="closeModal('membersModal')">X</button>
-      </h3>
-      <div id="membersEditor" style="display:flex;flex-direction:column;gap:8px;"></div>
-      <div class="row">
-        <input id="newMemberName" type="text" placeholder="Nume nou" />
-        <button class="btn btn-cyan btn-sm" onclick="addMember()">+ ADAUGĂ</button>
-      </div>
-      <button class="btn btn-lime" onclick="saveMembers()">SALVEAZĂ</button>
-    </div>
-  </div>
-
-  <div class="toast" id="toast">Copiat!</div>
+  <div class="toast" id="toast">Done!</div>
 
   <script>
-    const RATES_TO_RON = { RON: 1, EUR: 5.0, USD: 4.6, GBP: 5.85 };
-    const STORAGE_KEY = 'splitlink_trips_v1';
+    const BANKS = [
+      { id: 'revolut', label: 'Revolut', icon: '⚡' },
+      { id: 'bt', label: 'BT Pay', icon: '🏦' },
+      { id: 'ing', label: 'ING', icon: '🦁' },
+      { id: 'salt', label: 'Salt Bank', icon: '🧂' },
+      { id: 'bcr', label: 'BCR/George', icon: '🔵' },
+      { id: 'paypal', label: 'PayPal', icon: '🅿️' },
+      { id: 'wise', label: 'Wise', icon: '💸' },
+      { id: 'custom', label: 'Other/IBAN', icon: '💳' }
+    ];
 
-    function defaultTrips() {
-      return [
-        {
-          id: 'brasov-demo',
-          name: 'Weekend Brașov',
-          members: [
-            { name: 'Andrei', tag: '@andrei_b' },
-            { name: 'Maria', tag: '@maria_m' },
-            { name: 'Alex', tag: '@alex_p' },
-            { name: 'Ioana', tag: '@ioana_t' }
-          ],
-          expenses: [
-            { id: 1, desc: 'Cazare Pensiune', amount: 800, currency: 'RON', payer: 'Andrei', split: ['Andrei', 'Maria', 'Alex', 'Ioana'] },
-            { id: 2, desc: 'Cină Piața Sfatului', amount: 450, currency: 'RON', payer: 'Maria', split: ['Andrei', 'Maria', 'Alex', 'Ioana'] },
-            { id: 3, desc: 'Combustibil', amount: 200, currency: 'RON', payer: 'Alex', split: ['Andrei', 'Maria', 'Alex', 'Ioana'] }
-          ]
-        }
-      ];
+    const CURRENCIES = ['RON', 'EUR', 'USD', 'GBP'];
+    const STORAGE_KEY = 'splitlink_v2_lobbies';
+
+    let lobbies = [];
+    let currentLobby = null;
+    let editingMemberId = null;
+    let showSettlements = false;
+
+    function genCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let out = '';
+      for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
     }
 
-    let trips = [];
-    let currentTripId = null;
+    function loadLobbies() {
+      try { lobbies = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+      catch { lobbies = []; }
+    }
 
-    function loadState() {
-      // Check URL hash first (shared link)
-      if (location.hash.startsWith('#data=')) {
-        try {
-          const decoded = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(6)))));
-          if (decoded && decoded.name && Array.isArray(decoded.members)) {
-            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || [];
-            const existsIdx = saved.findIndex(t => t.id === decoded.id);
-            if (existsIdx >= 0) saved[existsIdx] = decoded;
-            else saved.unshift(decoded);
-            trips = saved;
-            currentTripId = decoded.id;
-            saveTrips();
-            showToast('Trip încărcat din link!');
-            return;
-          }
-        } catch (e) {
-          console.warn('Invalid share hash');
-        }
+    function saveLobbies() {
+      if (currentLobby) {
+        const idx = lobbies.findIndex(l => l.code === currentLobby.code);
+        if (idx >= 0) lobbies[idx] = currentLobby;
+        else lobbies.unshift(currentLobby);
       }
-
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-      trips = (saved && saved.length) ? saved : defaultTrips();
-      currentTripId = trips[0].id;
-    }
-
-    function saveTrips() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(trips));
-    }
-
-    function getTrip() {
-      return trips.find(t => t.id === currentTripId) || trips[0];
-    }
-
-    function toRon(amount, currency) {
-      return amount * (RATES_TO_RON[currency] || 1);
-    }
-
-    function fmt(n) {
-      return Number(n).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(lobbies));
     }
 
     function showToast(msg) {
@@ -596,36 +570,294 @@
       setTimeout(() => el.classList.remove('show'), 2200);
     }
 
-    function calcBalances(trip) {
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => showToast(`Copied: ${text}`)).catch(() => showToast(text));
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function goHome() {
+      currentLobby = null;
+      showSettlements = false;
+      history.replaceState(null, '', location.pathname);
+      document.getElementById('welcomeView').classList.remove('hidden');
+      document.getElementById('lobbyView').classList.add('hidden');
+      document.getElementById('headerActions').classList.add('hidden');
+      renderWelcome();
+    }
+
+    function enterLobby(lobby) {
+      currentLobby = lobby;
+      if (!currentLobby.rates) {
+        currentLobby.rates = { RON: 1, EUR: 5.0, USD: 4.6, GBP: 5.85 };
+        currentLobby.fxMode = 'fallback';
+      }
+      if (!currentLobby.confirmations) currentLobby.confirmations = {};
+      document.getElementById('welcomeView').classList.add('hidden');
+      document.getElementById('lobbyView').classList.remove('hidden');
+      document.getElementById('headerActions').classList.remove('hidden');
+      renderLobby();
+      if (currentLobby.fxMode !== 'manual') fetchLiveRates(false);
+    }
+
+    function renderWelcome() {
+      const wrap = document.getElementById('recentLobbiesWrap');
+      const list = document.getElementById('recentLobbies');
+      if (!lobbies.length) {
+        wrap.classList.add('hidden');
+        return;
+      }
+      wrap.classList.remove('hidden');
+      list.innerHTML = lobbies.map(l => `
+        <button class="btn btn-sm btn-block" style="justify-content:space-between;" onclick="openSavedLobby('${l.code}')">
+          <span>${l.name} (${l.members.length} members)</span>
+          <span class="code-badge">${l.code}</span>
+        </button>
+      `).join('');
+    }
+
+    function openSavedLobby(code) {
+      const found = lobbies.find(l => l.code === code);
+      if (found) enterLobby(found);
+    }
+
+    function createLobby() {
+      const name = document.getElementById('cLobbyName').value.trim();
+      const host = document.getElementById('cHostName').value.trim();
+      const base = document.getElementById('cBaseCurrency').value;
+      if (!name || !host) return showToast('Enter lobby name and your name!');
+
+      const lobby = {
+        code: genCode(),
+        name,
+        baseCurrency: base,
+        fxMode: 'live',
+        rates: { RON: 1, EUR: 5.0, USD: 4.6, GBP: 5.85 }, // value of 1 unit in RON
+        members: [{ id: 'm-' + Date.now(), name: host, banks: [] }],
+        expenses: [],
+        confirmations: {}
+      };
+      currentLobby = lobby;
+      saveLobbies();
+      closeModal('createLobbyModal');
+      document.getElementById('cLobbyName').value = '';
+      document.getElementById('cHostName').value = '';
+      enterLobby(lobby);
+      showToast('Lobby created! Share the link.');
+    }
+
+    function joinByCode() {
+      const raw = document.getElementById('jCodeInput').value.trim();
+      if (!raw) return;
+      if (raw.includes('#data=')) {
+        const hash = raw.slice(raw.indexOf('#data=') + 6);
+        try {
+          const decoded = JSON.parse(decodeURIComponent(escape(atob(hash))));
+          if (decoded && decoded.code) {
+            currentLobby = decoded;
+            saveLobbies();
+            closeModal('joinLobbyModal');
+            enterLobby(decoded);
+            showToast('Lobby loaded from link!');
+            return;
+          }
+        } catch { return showToast('Invalid share link!'); }
+      }
+      const found = lobbies.find(l => l.code.toUpperCase() === raw.toUpperCase());
+      if (found) {
+        closeModal('joinLobbyModal');
+        enterLobby(found);
+      } else {
+        showToast('Code not found locally. Paste the full share link!');
+      }
+    }
+
+    /* FX Rates */
+    async function fetchLiveRates(notify) {
+      if (!currentLobby) return;
+      const base = currentLobby.baseCurrency || 'RON';
+      try {
+        const res = await fetch(`https://open.er-api.com/v6/latest/${base}`);
+        const data = await res.json();
+        if (data && data.result === 'success' && data.rates) {
+          // Store how many units of `base` equal 1 unit of currency C
+          CURRENCIES.forEach(c => {
+            if (c === base) currentLobby.rates[c] = 1;
+            else if (data.rates[c]) currentLobby.rates[c] = Number((1 / data.rates[c]).toFixed(4));
+          });
+          currentLobby.fxMode = 'live';
+          saveLobbies();
+          renderLobby();
+          if (document.getElementById('fxModal').classList.contains('open')) renderFxInputs();
+          if (notify) showToast('Live FX rates updated!');
+        }
+      } catch {
+        if (notify) showToast('Offline / API blocked — switch to Manual.');
+      }
+    }
+
+    function openFxModal() {
+      renderFxInputs();
+      openModal('fxModal');
+    }
+
+    function renderFxInputs() {
+      const base = currentLobby.baseCurrency;
+      const wrap = document.getElementById('fxInputs');
+      wrap.innerHTML = CURRENCIES.filter(c => c !== base).map(c => `
+        <div class="row" style="align-items:center;">
+          <label style="font-size:0.85rem;">1 ${c} = (? ${base})</label>
+          <input type="number" step="0.0001" data-fx="${c}" value="${currentLobby.rates[c] || 1}" />
+        </div>
+      `).join('');
+    }
+
+    function useManualRates() {
+      currentLobby.fxMode = 'manual';
+      saveLobbies();
+      renderLobby();
+      showToast('Manual mode enabled. Edit values & save.');
+    }
+
+    function saveFxRates() {
+      document.querySelectorAll('[data-fx]').forEach(el => {
+        const c = el.getAttribute('data-fx');
+        const v = parseFloat(el.value);
+        if (v > 0) currentLobby.rates[c] = v;
+      });
+      currentLobby.fxMode = 'manual';
+      saveLobbies();
+      closeModal('fxModal');
+      renderLobby();
+      showToast('FX rates saved!');
+    }
+
+    function toBase(amount, currency) {
+      if (currency === currentLobby.baseCurrency) return amount;
+      return amount * (currentLobby.rates[currency] || 1);
+    }
+
+    function fmt(n) {
+      return Number(n).toFixed(2).replace(/\.00$/, '');
+    }
+
+    /* Members & Banks */
+    function openJoinOrAddMember(memberId = null) {
+      editingMemberId = memberId;
+      const m = memberId ? currentLobby.members.find(x => x.id === memberId) : null;
+      document.getElementById('memberModalTitle').textContent = m ? 'Edit Member & Banks' : 'Join / Add Member';
+      document.getElementById('mName').value = m ? m.name : '';
+      const editor = document.getElementById('mBanksEditor');
+      editor.innerHTML = '';
+      if (m && m.banks && m.banks.length) {
+        m.banks.forEach(b => addBankRow(b.bankId, b.value));
+      } else {
+        addBankRow('revolut', '');
+      }
+      openModal('memberModal');
+    }
+
+    function addBankRow(selectedId = 'revolut', value = '') {
+      const editor = document.getElementById('mBanksEditor');
+      const div = document.createElement('div');
+      div.className = 'bank-row';
+      div.innerHTML = `
+        <select class="b-id">
+          ${BANKS.map(b => `<option value="${b.id}" ${b.id === selectedId ? 'selected' : ''}>${b.icon} ${b.label}</option>`).join('')}
+        </select>
+        <input class="b-val" type="text" placeholder="@tag, phone, link or IBAN" value="${value}" />
+        <button class="del-btn" type="button" onclick="this.parentElement.remove()">×</button>
+      `;
+      editor.appendChild(div);
+    }
+
+    function saveMember() {
+      const name = document.getElementById('mName').value.trim();
+      if (!name) return showToast('Enter a name!');
+      const banks = [...document.querySelectorAll('#mBanksEditor .bank-row')].map(row => ({
+        bankId: row.querySelector('.b-id').value,
+        value: row.querySelector('.b-val').value.trim()
+      })).filter(b => b.value);
+
+      if (editingMemberId) {
+        const m = currentLobby.members.find(x => x.id === editingMemberId);
+        if (m) { m.name = name; m.banks = banks; }
+      } else {
+        currentLobby.members.push({ id: 'm-' + Date.now(), name, banks });
+      }
+      saveLobbies();
+      closeModal('memberModal');
+      renderLobby();
+      showToast('Member saved!');
+    }
+
+    /* Expenses */
+    function openExpenseModal() {
+      document.getElementById('eTitle').value = '';
+      document.getElementById('eAmount').value = '';
+      document.getElementById('eNotes').value = '';
+      document.getElementById('eCurrency').value = currentLobby.baseCurrency;
+      document.getElementById('ePayer').innerHTML = currentLobby.members.map(m => `<option value="${m.id}">${m.name}</option>`).join('');
+      document.getElementById('eSplitChecks').innerHTML = currentLobby.members.map(m => `
+        <label class="check-chip"><input type="checkbox" value="${m.id}" checked /> ${m.name}</label>
+      `).join('');
+      openModal('expenseModal');
+    }
+
+    function addExpense() {
+      const title = document.getElementById('eTitle').value.trim();
+      const amount = parseFloat(document.getElementById('eAmount').value);
+      const currency = document.getElementById('eCurrency').value;
+      const payerId = document.getElementById('ePayer').value;
+      const notes = document.getElementById('eNotes').value.trim();
+      const splitIds = [...document.querySelectorAll('#eSplitChecks input:checked')].map(el => el.value);
+
+      if (!title || !amount || amount <= 0 || !splitIds.length) {
+        return showToast('Fill title, amount & participants!');
+      }
+
+      currentLobby.expenses.push({ id: 'e-' + Date.now(), title, amount, currency, payerId, splitIds, notes });
+      saveLobbies();
+      closeModal('expenseModal');
+      renderLobby();
+      showToast('Expense added!');
+    }
+
+    function deleteExpense(id) {
+      currentLobby.expenses = currentLobby.expenses.filter(e => e.id !== id);
+      saveLobbies();
+      renderLobby();
+      showToast('Expense deleted');
+    }
+
+    /* Calculations & 2-Way Confirmation */
+    function getBalances() {
       const bal = {};
-      trip.members.forEach(m => bal[m.name] = 0);
+      currentLobby.members.forEach(m => bal[m.id] = 0);
       let total = 0;
 
-      trip.expenses.forEach(exp => {
-        const ron = toRon(Number(exp.amount), exp.currency);
-        total += ron;
-        if (bal[exp.payer] === undefined) bal[exp.payer] = 0;
-        bal[exp.payer] += ron;
-
-        const targets = (exp.split && exp.split.length) ? exp.split : trip.members.map(m => m.name);
-        const share = ron / targets.length;
-        targets.forEach(name => {
-          if (bal[name] === undefined) bal[name] = 0;
-          bal[name] -= share;
+      currentLobby.expenses.forEach(exp => {
+        const val = toBase(exp.amount, exp.currency);
+        total += val;
+        if (bal[exp.payerId] === undefined) bal[exp.payerId] = 0;
+        bal[exp.payerId] += val;
+        const share = val / exp.splitIds.length;
+        exp.splitIds.forEach(id => {
+          if (bal[id] === undefined) bal[id] = 0;
+          bal[id] -= share;
         });
       });
-
       return { bal, total };
     }
 
-    function calcMinTransfers(bal) {
+    function getMinTransfers(bal) {
       const debtors = [];
       const creditors = [];
-      Object.entries(bal).forEach(([name, val]) => {
-        if (val < -0.5) debtors.push({ name, amt: -val });
-        else if (val > 0.5) creditors.push({ name, amt: val });
+      Object.entries(bal).forEach(([id, v]) => {
+        if (v < -0.05) debtors.push({ id, amt: -v });
+        else if (v > 0.05) creditors.push({ id, amt: v });
       });
-
       debtors.sort((a, b) => b.amt - a.amt);
       creditors.sort((a, b) => b.amt - a.amt);
 
@@ -633,248 +865,167 @@
       let i = 0, j = 0;
       while (i < debtors.length && j < creditors.length) {
         const pay = Math.min(debtors[i].amt, creditors[j].amt);
-        if (pay >= 1) {
-          res.push({ from: debtors[i].name, to: creditors[j].name, amt: pay });
-        }
+        if (pay >= 0.05) res.push({ fromId: debtors[i].id, toId: creditors[j].id, amt: pay });
         debtors[i].amt -= pay;
         creditors[j].amt -= pay;
-        if (debtors[i].amt < 0.5) i++;
-        if (creditors[j].amt < 0.5) j++;
+        if (debtors[i].amt < 0.05) i++;
+        if (creditors[j].amt < 0.05) j++;
       }
       return res;
     }
 
-    function render() {
-      const trip = getTrip();
-      const sel = document.getElementById('tripSelect');
-      sel.innerHTML = trips.map(t => `<option value="${t.id}" ${t.id === trip.id ? 'selected' : ''}>${t.name}</option>`).join('');
+    function calculateSettlements() {
+      showSettlements = true;
+      renderLobby();
+      document.getElementById('settlementsSection').scrollIntoView({ behavior: 'smooth' });
+    }
 
-      const { bal, total } = calcBalances(trip);
-      const transfers = calcMinTransfers(bal);
+    function toggleConfirm(key, side) {
+      if (!currentLobby.confirmations[key]) currentLobby.confirmations[key] = { sender: false, receiver: false };
+      currentLobby.confirmations[key][side] = !currentLobby.confirmations[key][side];
+      saveLobbies();
+      renderLobby();
+    }
 
-      document.getElementById('tripTitle').textContent = trip.name;
-      document.getElementById('tripTotal').textContent = `${fmt(total)} RON`;
-      document.getElementById('tripMeta').textContent = `${trip.members.length} PRIETENI • 1 EUR = 5.00 RON`;
+    function memberName(id) {
+      const m = currentLobby.members.find(x => x.id === id);
+      return m ? m.name : 'Unknown';
+    }
 
-      // Balances
-      const bList = document.getElementById('balancesList');
-      bList.innerHTML = trip.members.map(m => {
-        const v = Math.round(bal[m.name] || 0);
-        const cls = v > 0 ? 'pill-pos' : (v < 0 ? 'pill-neg' : 'pill-zero');
+    function bankObj(id) {
+      return BANKS.find(b => b.id === id) || BANKS[BANKS.length - 1];
+    }
+
+    function renderLobby() {
+      const { bal, total } = getBalances();
+      const base = currentLobby.baseCurrency;
+
+      document.getElementById('lobbyTitle').textContent = currentLobby.name;
+      document.getElementById('lobbyCode').textContent = `CODE: ${currentLobby.code}`;
+      document.getElementById('lobbyMeta').textContent = `${currentLobby.members.length} MEMBERS • ${fmt(total)} ${base} TOTAL`;
+      document.getElementById('fxStatusPill').textContent = `FX: ${currentLobby.fxMode.toUpperCase()}`;
+
+      const otherFx = CURRENCIES.filter(c => c !== base).map(c => `1 ${c} = ${currentLobby.rates[c]} ${base}`).join(' • ');
+      document.getElementById('fxSummary').textContent = otherFx;
+
+      // Members list
+      document.getElementById('membersList').innerHTML = currentLobby.members.map(m => {
+        const v = Math.round((bal[m.id] || 0) * 100) / 100;
+        const cls = v > 0.05 ? 'pill-pos' : (v < -0.05 ? 'pill-neg' : 'pill-zero');
         const sign = v > 0 ? '+' : '';
-        return `<div class="balance-item">
-          <span>${m.name}</span>
-          <span class="pill ${cls}">${sign}${fmt(v)} RON</span>
+        const banksHtml = (m.banks && m.banks.length)
+          ? m.banks.map(b => {
+              const info = bankObj(b.bankId);
+              const isLink = b.value.startsWith('http');
+              return isLink
+                ? `<a class="bank-chip" href="${b.value}" target="_blank">${info.icon} ${info.label} ↗</a>`
+                : `<span class="bank-chip" style="cursor:pointer" onclick="copyText('${b.value.replace(/'/g, "\\'")}')">${info.icon} ${info.label}: ${b.value}</span>`;
+            }).join('')
+          : `<span class="empty">No bank added yet</span>`;
+
+        return `<div class="member-card">
+          <div class="member-head">
+            <strong>${m.name}</strong>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <span class="pill ${cls}">${sign}${fmt(v)} ${base}</span>
+              <button class="btn btn-sm" onclick="openJoinOrAddMember('${m.id}')">✎</button>
+            </div>
+          </div>
+          <div class="member-banks">${banksHtml}</div>
         </div>`;
       }).join('');
 
-      // Debts
-      const dList = document.getElementById('debtsList');
+      // Expenses list
+      document.getElementById('expensesHeader').textContent = `EXPENSES (${currentLobby.expenses.length})`;
+      document.getElementById('expensesList').innerHTML = currentLobby.expenses.length
+        ? [...currentLobby.expenses].reverse().map(exp => {
+            const conv = toBase(exp.amount, exp.currency);
+            const amtText = exp.currency === base ? `${fmt(exp.amount)} ${base}` : `${fmt(exp.amount)} ${exp.currency} (~${fmt(conv)} ${base})`;
+            return `<div class="expense-item">
+              <div class="exp-info">
+                <strong>${exp.title}</strong>
+                <small>Paid by ${memberName(exp.payerId)} • Split: ${exp.splitIds.length} ppl</small>
+                ${exp.notes ? `<span class="exp-note">📝 ${exp.notes}</span>` : ''}
+              </div>
+              <div class="exp-right">
+                <div class="exp-amount">${amtText}</div>
+                <button class="del-btn" onclick="deleteExpense('${exp.id}')">×</button>
+              </div>
+            </div>`;
+          }).join('')
+        : `<div class="empty">No expenses yet. Tap "+ NEW EXPENSE" to start.</div>`;
+
+      // Settlements section
+      const sec = document.getElementById('settlementsSection');
+      if (!showSettlements) {
+        sec.classList.add('hidden');
+        return;
+      }
+      sec.classList.remove('hidden');
+      const transfers = getMinTransfers(bal);
+      const sList = document.getElementById('settlementsList');
       if (!transfers.length) {
-        dList.innerHTML = `<div class="empty">Totul e pe zero! Nimeni nu datorează nimic.</div>`;
-      } else {
-        dList.innerHTML = transfers.map(tr => {
-          const creditorObj = trip.members.find(m => m.name === tr.to) || {};
-          const tag = creditorObj.tag || '';
-          const copyText = tag ? `${tag} - ${Math.round(tr.amt)} RON` : `${tr.to} - ${Math.round(tr.amt)} RON`;
-          return `<div class="debt-item">
-            <div class="debt-line">
-              <span>${tr.from} → ${tr.to}</span>
-              <span>${fmt(tr.amt)} RON</span>
-            </div>
-            <div class="debt-actions">
-              <button class="btn btn-yellow btn-sm" onclick="copyText('${copyText.replace(/'/g, "\\'")}')">
-                ${tag ? 'REVOLUT ' + tag : 'COPIAZĂ'} 📋
-              </button>
-              <button class="btn btn-lime btn-sm" onclick="markPaid('${tr.from.replace(/'/g, "\\'")}', '${tr.to.replace(/'/g, "\\'")}', ${tr.amt.toFixed(2)})">
-                ✔ ACHITAT
-              </button>
-            </div>
-          </div>`;
-        }).join('');
-      }
-
-      // Expenses
-      document.getElementById('expensesHeader').textContent = `CHELTUIELI (${trip.expenses.length})`;
-      const eList = document.getElementById('expensesList');
-      if (!trip.expenses.length) {
-        eList.innerHTML = `<div class="empty">Nicio cheltuială adăugată încă.</div>`;
-      } else {
-        eList.innerHTML = [...trip.expenses].reverse().map(exp => {
-          const ron = toRon(exp.amount, exp.currency);
-          const sub = exp.currency === 'RON' ? `${fmt(ron)} RON` : `${exp.amount} ${exp.currency} (~${fmt(ron)} RON)`;
-          return `<div class="expense-item">
-            <div class="exp-info">
-              <strong>${exp.desc}</strong>
-              <small>Plătit de ${exp.payer} • ${exp.split ? exp.split.length : trip.members.length} pers.</small>
-            </div>
-            <div class="exp-right">
-              <div class="exp-amount">${sub}</div>
-              <button class="del-btn" title="Șterge" onclick="deleteExpense(${exp.id})">×</button>
-            </div>
-          </div>`;
-        }).join('');
-      }
-    }
-
-    function switchTrip(id) {
-      currentTripId = id;
-      render();
-    }
-
-    function openModal(id) {
-      if (id === 'membersModal') renderMembersEditor();
-      document.getElementById(id).classList.add('open');
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-
-    function openExpenseModal() {
-      const trip = getTrip();
-      document.getElementById('expDesc').value = '';
-      document.getElementById('expAmount').value = '';
-      document.getElementById('expPayer').innerHTML = trip.members.map(m => `<option value="${m.name}">${m.name}</option>`).join('');
-      document.getElementById('expSplitChecks').innerHTML = trip.members.map(m => `
-        <label class="check-chip">
-          <input type="checkbox" value="${m.name}" checked /> ${m.name}
-        </label>
-      `).join('');
-      openModal('expenseModal');
-    }
-
-    function addExpense() {
-      const desc = document.getElementById('expDesc').value.trim();
-      const amount = parseFloat(document.getElementById('expAmount').value);
-      const currency = document.getElementById('expCurrency').value;
-      const payer = document.getElementById('expPayer').value;
-      const split = [...document.querySelectorAll('#expSplitChecks input:checked')].map(el => el.value);
-
-      if (!desc || !amount || amount <= 0 || !split.length) {
-        showToast('Completează toate câmpurile!');
+        sList.innerHTML = `<div class="empty">All settled up! Nobody owes anything.</div>`;
         return;
       }
+      sList.innerHTML = transfers.map(tr => {
+        const key = `${tr.fromId}_${tr.toId}`;
+        const conf = currentLobby.confirmations[key] || { sender: false, receiver: false };
+        const bothDone = conf.sender && conf.receiver;
+        const creditor = currentLobby.members.find(m => m.id === tr.toId);
+        const bankChips = (creditor && creditor.banks && creditor.banks.length)
+          ? creditor.banks.map(b => {
+              const info = bankObj(b.bankId);
+              const isLink = b.value.startsWith('http');
+              return isLink
+                ? `<a class="btn btn-sm btn-yellow" href="${b.value}" target="_blank">${info.icon} ${info.label} ↗</a>`
+                : `<button class="btn btn-sm btn-yellow" onclick="copyText('${b.value.replace(/'/g, "\\'")}')">${info.icon} ${info.label} 📋</button>`;
+            }).join('')
+          : '';
 
-      const trip = getTrip();
-      trip.expenses.push({ id: Date.now(), desc, amount, currency, payer, split });
-      saveTrips();
-      closeModal('expenseModal');
-      render();
-      showToast('Cheltuială adăugată!');
+        return `<div class="debt-item ${bothDone ? 'settled' : ''}">
+          <div class="debt-line">
+            <span>${memberName(tr.fromId)} → ${memberName(tr.toId)}</span>
+            <span style="${bothDone ? 'text-decoration:line-through;' : ''}">${fmt(tr.amt)} ${base}</span>
+          </div>
+          <div class="debt-actions">${bankChips}</div>
+          <div class="debt-actions">
+            <button class="btn btn-sm ${conf.sender ? 'btn-lime' : ''}" onclick="toggleConfirm('${key}','sender')">
+              ${conf.sender ? '✔' : '○'} ${memberName(tr.fromId)} paid
+            </button>
+            <button class="btn btn-sm ${conf.receiver ? 'btn-lime' : ''}" onclick="toggleConfirm('${key}','receiver')">
+              ${conf.receiver ? '✔' : '○'} ${memberName(tr.toId)} received
+            </button>
+            ${bothDone ? `<span class="pill pill-pos">SETTLED</span>` : ''}
+          </div>
+        </div>`;
+      }).join('');
     }
 
-    function deleteExpense(id) {
-      const trip = getTrip();
-      trip.expenses = trip.expenses.filter(e => e.id !== id);
-      saveTrips();
-      render();
-      showToast('Cheltuială ștearsă');
-    }
-
-    function markPaid(from, to, amt) {
-      const trip = getTrip();
-      trip.expenses.push({
-        id: Date.now(),
-        desc: `Achitare: ${from} → ${to}`,
-        amount: Math.round(amt * 100) / 100,
-        currency: 'RON',
-        payer: from,
-        split: [to]
-      });
-      saveTrips();
-      render();
-      showToast('Datorie marcată ca achitată!');
-    }
-
-    function createTrip() {
-      const name = document.getElementById('newTripName').value.trim();
-      const rawMembers = document.getElementById('newTripMembers').value.split(',').map(s => s.trim()).filter(Boolean);
-      if (!name || rawMembers.length < 2) {
-        showToast('Pune un nume și minim 2 membri!');
-        return;
-      }
-      const newTrip = {
-        id: 'trip-' + Date.now(),
-        name,
-        members: rawMembers.map(n => ({ name: n, tag: '' })),
-        expenses: []
-      };
-      trips.unshift(newTrip);
-      currentTripId = newTrip.id;
-      saveTrips();
-      document.getElementById('newTripName').value = '';
-      document.getElementById('newTripMembers').value = '';
-      closeModal('tripModal');
-      render();
-      showToast('Trip creat!');
-    }
-
-    function deleteCurrentTrip() {
-      if (trips.length <= 1) {
-        showToast('Trebuie să rămână minim 1 trip!');
-        return;
-      }
-      trips = trips.filter(t => t.id !== currentTripId);
-      currentTripId = trips[0].id;
-      saveTrips();
-      closeModal('tripModal');
-      render();
-      showToast('Trip șters');
-    }
-
-    function renderMembersEditor() {
-      const trip = getTrip();
-      document.getElementById('membersEditor').innerHTML = trip.members.map((m, i) => `
-        <div class="row">
-          <input type="text" data-mname="${i}" value="${m.name}" />
-          <input type="text" data-mtag="${i}" value="${m.tag || ''}" placeholder="@tag" />
-        </div>
-      `).join('');
-    }
-
-    function addMember() {
-      const name = document.getElementById('newMemberName').value.trim();
-      if (!name) return;
-      const trip = getTrip();
-      trip.members.push({ name, tag: '' });
-      document.getElementById('newMemberName').value = '';
-      renderMembersEditor();
-    }
-
-    function saveMembers() {
-      const trip = getTrip();
-      const names = [...document.querySelectorAll('[data-mname]')];
-      const tags = [...document.querySelectorAll('[data-mtag]')];
-      trip.members = names.map((el, i) => ({
-        name: el.value.trim() || trip.members[i].name,
-        tag: tags[i].value.trim()
-      }));
-      saveTrips();
-      closeModal('membersModal');
-      render();
-      showToast('Membri salvați!');
-    }
-
-    function copyText(text) {
-      navigator.clipboard.writeText(text).then(() => {
-        showToast(`Copiat: ${text}`);
-      }).catch(() => showToast(text));
-    }
-
-    function shareLink() {
-      const trip = getTrip();
-      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(trip))));
+    function shareLobby() {
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(currentLobby))));
       const url = `${location.origin}${location.pathname}#data=${encoded}`;
       if (navigator.share) {
-        navigator.share({ title: `SplitLink — ${trip.name}`, text: `Cheltuieli și datorii pentru ${trip.name}:`, url });
+        navigator.share({ title: `SplitLink — ${currentLobby.name}`, text: `Join "${currentLobby.name}" (Code: ${currentLobby.code}):`, url });
       } else {
-        navigator.clipboard.writeText(url).then(() => showToast('Link copiat! Trimite-l pe WhatsApp.'));
+        copyText(url);
       }
     }
 
-    loadState();
-    render();
+    // Boot
+    loadLobbies();
+    if (location.hash.startsWith('#data=')) {
+      try {
+        const decoded = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(6)))));
+        if (decoded && decoded.code) {
+          currentLobby = decoded;
+          saveLobbies();
+          enterLobby(decoded);
+        } else renderWelcome();
+      } catch { renderWelcome(); }
+    } else {
+      renderWelcome();
+    }
   </script>
 </body>
 </html>
